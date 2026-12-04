@@ -1,6 +1,6 @@
 # Builds the site on every push to main and publishes dist/ over SFTP (see deploy.sh).
 #
-# Configure in GitHub → Settings → Secrets and variables → Actions:
+# Configure in GitHub → Settings → Environments → production (created on the first run if missing):
 #   Variables: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH, and optionally DEPLOY_PORT (default 22)
 #   Secrets:   DEPLOY_PASSWORD     DEPLOY_USER's password (or DEPLOY_SSH_KEY, a private key)
 #              DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -p <port> <host>`, so the runner
@@ -24,6 +24,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: production
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
