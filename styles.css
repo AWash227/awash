@@ -84,6 +84,15 @@ header {
 }
 header nav { gap: clamp(0rem, 2vw - .44rem, .25rem); }
 header .work-link { margin-right: clamp(0rem, 3vw - .66rem, .5rem); }
+.site-brand { position: relative; display: grid; flex-shrink: 0; }
+.build-stamp {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font: 400 .6rem/1 var(--font-mono);
+  white-space: nowrap;
+  color: light-dark(#586059, #b4bcb5);
+}
 .wordmark, header .work-link { white-space: nowrap; flex-shrink: 0; }
 .wordmark {
   font: 700 1.35rem/1 var(--font-mono);

@@ -1,5 +1,5 @@
 // Builds the static site into dist/:
-//   index.html       copied as-is
+//   index.html       stamped with the build identifier
 //   work.html        templates/work.html filled with one card per entry in projects.json
 //   assets/          copied as-is, plus assets/site.css compiled from styles.css by Tailwind
 import { access, cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -47,8 +47,14 @@ for (const project of projects) {
         <p>${escapeHtml(project.story ?? project.description)}</p>
       </div>`);
 }
-const index = await read("index.html");
+const builtAt = new Date().toISOString();
+const run = process.env.GITHUB_RUN_NUMBER;
+const attempt = process.env.GITHUB_RUN_ATTEMPT || "1";
+const label = run ? `Deploy #${run}${attempt === "1" ? "" : "." + attempt}` : builtAt.slice(11, 16) + " UTC";
+const stamp = `<time class="build-stamp" datetime="${builtAt}" title="Built ${builtAt}" aria-label="${escapeHtml(label)}, built ${builtAt}">${escapeHtml(label)}</time>`;
+const index = (await read("index.html")).replace("<!-- Build stamp -->", () => stamp);
 const work = (await read("templates/work.html"))
+  .replace("<!-- Build stamp -->", () => stamp)
   .replace("      <!-- Project cards -->", () => cards.join("\n"))
   .replace("      <!-- Project stories -->", () => stories.join("\n"));
 
