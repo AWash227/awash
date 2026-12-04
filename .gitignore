@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.dist-*/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Local tools and machine-specific files
+.codex/
+.DS_Store
+*.log

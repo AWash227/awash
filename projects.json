@@ -1,0 +1,24 @@
+[
+  {
+    "id": "glean",
+    "title": "Glean",
+    "client": "Society of Saint Andrew",
+    "clientUrl": "https://endhunger.org",
+    "description": "I brought separate Access databases into one app so staff could track harvests from farms to food banks.",
+    "storyTitle": "Reporting across programs",
+    "story": "When each program had its own Access database, staff had to switch databases to get a wider view of their work. In Glean, they can report across programs and track which causes each one supports, including services for veterans and people experiencing homelessness. That reporting is the part I’m proudest of.",
+    "imagePrefix": "assets/glean/gleanings",
+    "imageAlt": "Glean\u2019s searchable table of gleanings."
+  },
+  {
+    "id": "ksense",
+    "title": "Ksense",
+    "client": "Ksense Technology Group",
+    "clientUrl": "https://ksensetech.com/",
+    "description": "On the Ksense team, I built enterprise apps and helped connect them to our clients’ existing systems.",
+    "type": "experience",
+    "storyTitle": "My role at Ksense",
+    "story": "I built enterprise applications and worked on new software projects from the ground up. My work also included helping migrate data and connecting applications to third-party services.",
+    "role": "Full-stack developer at"
+  }
+]
