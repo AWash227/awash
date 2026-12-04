@@ -1,6 +1,12 @@
 {
   "name": "awash",
   "private": true,
-  "scripts": { "build": "node build.mjs", "dev": "bun dev.mjs" },
-  "devDependencies": { "tailwindcss": "4.3.3" }
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "bun dev.mjs",
+    "deploy": "./deploy.sh"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.3"
+  }
 }

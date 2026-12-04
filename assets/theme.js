@@ -1,3 +1,5 @@
+// Light/dark theme (saved preference, else the system setting), the browser's address-bar
+// color, and the work page's device screenshots, which come in light and dark versions.
 (() => {
   // Focus can move to the carousel after a pointer-initiated slide change.
   document.addEventListener("pointerdown", () => {

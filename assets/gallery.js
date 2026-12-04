@@ -1,3 +1,5 @@
+// Work page: full-screen screenshot gallery. Opens from the device frame and steps through
+// the desktop, tablet and phone views by arrow buttons, arrow keys or swipe.
 (() => {
   const gallery = document.querySelector("#project-gallery");
   const image = gallery.querySelector("img");

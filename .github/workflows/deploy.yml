@@ -1,0 +1,55 @@
+# Builds the site on every push to main and publishes dist/ over SFTP (see deploy.sh).
+#
+# Configure in GitHub → Settings → Secrets and variables → Actions:
+#   Variables: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH, and optionally DEPLOY_PORT (default 22)
+#   Secrets:   DEPLOY_PASSWORD     DEPLOY_USER's password (or DEPLOY_SSH_KEY, a private key)
+#              DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -p <port> <host>`, so the runner
+#                                  only ever talks to your server
+# Until DEPLOY_HOST is set, the workflow still builds (a check that the site compiles) but skips the upload.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits rather than interrupting an upload.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Install sshpass
+        if: vars.DEPLOY_HOST != ''
+        run: command -v sshpass || { sudo apt-get update -qq && sudo apt-get install -y -qq sshpass; }
+
+      - name: Upload over SFTP
+        if: vars.DEPLOY_HOST != ''
+        run: ./deploy.sh
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}

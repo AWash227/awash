@@ -1,3 +1,6 @@
+// Work page: the horizontal project slides. Keeps one slide active (others inert), labels the
+// previous/next buttons, steps on arrow keys or a click on either half of the stage, and
+// joins neighbouring cards' diagonal edges mid-swipe.
 (() => {
   const track = document.querySelector(".project-track");
   const cards = Array.from(track.children);
