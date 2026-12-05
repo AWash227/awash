@@ -52,9 +52,27 @@ const run = process.env.GITHUB_RUN_NUMBER;
 const attempt = process.env.GITHUB_RUN_ATTEMPT || "1";
 const label = run ? `Deploy #${run}${attempt === "1" ? "" : "." + attempt}` : builtAt.slice(11, 16) + " UTC";
 const stamp = `<time class="build-stamp" datetime="${builtAt}" title="Built ${builtAt}" aria-label="${escapeHtml(label)}, built ${builtAt}">${escapeHtml(label)}</time>`;
-const index = (await read("index.html")).replace("<!-- Build stamp -->", () => stamp);
-const work = (await read("templates/work.html"))
-  .replace("<!-- Build stamp -->", () => stamp)
+const measurementId = process.env.GA_MEASUREMENT_ID?.trim();
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
+  throw new Error("GA_MEASUREMENT_ID must be a GA4 web stream ID starting with G-.");
+}
+const analytics = measurementId ? `  <script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "${measurementId}");
+  </script>
+` : "";
+
+async function readPage(path) {
+  return (await read(path))
+    .replace("  <!-- Google Analytics -->\n", () => analytics)
+    .replace("<!-- Build stamp -->", () => stamp);
+}
+
+const index = await readPage("index.html");
+const work = (await readPage("templates/work.html"))
   .replace("      <!-- Project cards -->", () => cards.join("\n"))
   .replace("      <!-- Project stories -->", () => stories.join("\n"));
 

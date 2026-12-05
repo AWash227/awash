@@ -38,6 +38,8 @@ jobs:
 
       - name: Build
         run: bun run build
+        env:
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       - name: Install sshpass
         if: vars.DEPLOY_HOST != ''
